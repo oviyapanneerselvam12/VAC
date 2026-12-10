@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusVibe – discover campus events, view details and register in seconds.">
+  <title>CampusVibe – Discover. Register. Experience.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+/* =========================================================
+   CampusVibe – Campus Event Management System
+   Palette: purple · blue · pink · white
+   ========================================================= */
+
+:root {
+  --purple: #7c3aed;
+  --purple-dark: #5b21b6;
+  --blue: #2563eb;
+  --pink: #ec4899;
+  --ink: #1e1b4b;
+  --text: #3f3d56;
+  --muted: #6b7280;
+  --bg: #faf8ff;
+  --white: #ffffff;
+  --border: #e9e4fb;
+  --success: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+
+  --grad: linear-gradient(135deg, #7c3aed 0%, #2563eb 55%, #ec4899 100%);
+  --grad-soft: linear-gradient(135deg, rgba(124, 58, 237, .10), rgba(37, 99, 235, .08) 55%, rgba(236, 72, 153, .10));
+  --grad-hover: linear-gradient(135deg, #6d28d9 0%, #1d4ed8 55%, #db2777 100%);
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow-sm: 0 4px 14px rgba(76, 29, 149, .08);
+  --shadow: 0 12px 34px rgba(76, 29, 149, .14);
+  --shadow-lg: 0 24px 60px rgba(76, 29, 149, .22);
+  --nav-h: 74px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+h1, h2, h3, h4 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  color: var(--ink);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+
+.container { width: min(1180px, 92%); margin-inline: auto; }
+
+.text-grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+  white-space: nowrap;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(-1px); }
+.btn:focus-visible, .chip:focus-visible, .nav-toggle:focus-visible {
+  outline: 3px solid rgba(124, 58, 237, .45);
+  outline-offset: 2px;
+}
+.btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 22px rgba(124, 58, 237, .35); }
+.btn-primary:hover { background: var(--grad-hover); box-shadow: 0 14px 30px rgba(124, 58, 237, .45); }
+.btn-outline { background: #fff; color: var(--purple); border-color: var(--purple); }
+.btn-outline:hover { background: var(--purple); color: #fff; box-shadow: 0 10px 24px rgba(124, 58, 237, .3); }
+.btn-light { background: #fff; color: var(--purple-dark); box-shadow: 0 8px 22px rgba(0, 0, 0, .15); }
+.btn-ghost-light { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .55); backdrop-filter: blur(6px); }
+.btn-ghost-light:hover { background: rgba(255, 255, 255, .28); }
+.btn-danger { background: #fff; color: var(--danger); border-color: #fecaca; }
+.btn-danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); box-shadow: 0 10px 24px rgba(220, 38, 38, .3); }
+.btn-danger-solid { background: var(--danger); color: #fff; }
+.btn-danger-solid:hover { background: #b91c1c; box-shadow: 0 10px 24px rgba(220, 38, 38, .35); }
+.btn-sm { padding: 9px 18px; font-size: .88rem; }
+.btn-block { width: 100%; }
+.btn[disabled], .btn.is-disabled {
+  background: #e5e7eb; color: #9ca3af; border-color: transparent;
+  box-shadow: none; cursor: not-allowed; transform: none; pointer-events: none;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  height: var(--nav-h);
+  background: rgba(255, 255, 255, .86);
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--ink);
+}
+.logo span.accent {
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 12px; background: var(--grad); color: #fff;
+  display: grid; place-items: center; font-size: 1.2rem;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, .4); transition: transform .4s ease;
+}
+.logo:hover .logo-mark { transform: rotate(18deg) scale(1.08); }
+
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a:not(.btn) {
+  position: relative; padding: 10px 16px; border-radius: 999px; font-weight: 500; color: var(--text);
+  transition: color .25s ease, background .25s ease;
+}
+.nav-links a:not(.btn):hover { color: var(--purple); background: rgba(124, 58, 237, .08); }
+.nav-links a.active { color: var(--purple); background: rgba(124, 58, 237, .12); font-weight: 600; }
+.nav-links .btn { margin-left: 8px; }
+.nav-badge {
+  display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; margin-left: 6px;
+  border-radius: 999px; background: var(--grad); color: #fff; font-size: .72rem; font-weight: 700;
+}
+
+.nav-toggle {
+  display: none; width: 46px; height: 46px; border: 1px solid var(--border); border-radius: 12px;
+  background: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+}
+.nav-toggle span { width: 22px; height: 2.5px; border-radius: 3px; background: var(--purple); transition: transform .3s ease, opacity .3s ease; }
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden; color: #fff; background: var(--grad);
+  padding: 90px 0 120px;
+}
+.hero::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 70px;
+  background: var(--bg); clip-path: ellipse(60% 100% at 50% 100%);
+}
+.blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; animation: float 9s ease-in-out infinite; pointer-events: none; }
+.blob.b1 { width: 340px; height: 340px; background: #f472b6; top: -90px; left: -80px; }
+.blob.b2 { width: 380px; height: 380px; background: #60a5fa; bottom: -140px; right: 8%; animation-delay: -3s; }
+.blob.b3 { width: 220px; height: 220px; background: #c084fc; top: 22%; right: -60px; animation-delay: -6s; }
+
+.hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; gap: 50px; align-items: center; }
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .35);
+  backdrop-filter: blur(8px); font-size: .88rem; font-weight: 600; margin-bottom: 22px;
+}
+.hero h1 { color: #fff; font-size: clamp(2.3rem, 5.2vw, 4rem); font-weight: 800; margin-bottom: 20px; }
+.hero h1 .hl { color: #fde68a; }
+.hero p.lead { font-size: 1.15rem; max-width: 540px; opacity: .94; margin-bottom: 34px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-stats { display: flex; flex-wrap: wrap; gap: 36px; margin-top: 46px; }
+.hero-stats strong { display: block; font-family: 'Poppins', sans-serif; font-size: 2rem; line-height: 1.1; }
+.hero-stats span { font-size: .88rem; opacity: .85; }
+
+.hero-visual { position: relative; height: 420px; }
+.hero-photo {
+  position: absolute; border-radius: 24px; overflow: hidden; border: 5px solid rgba(255, 255, 255, .85);
+  box-shadow: var(--shadow-lg);
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo.p1 { width: 62%; height: 62%; top: 0; right: 0; animation: float 7s ease-in-out infinite; }
+.hero-photo.p2 { width: 52%; height: 50%; bottom: 0; left: 0; animation: float 8s ease-in-out infinite reverse; }
+.hero-float-card {
+  position: absolute; left: 6%; top: 12%; z-index: 3; background: #fff; color: var(--ink);
+  padding: 14px 18px; border-radius: 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px;
+  animation: float 6s ease-in-out infinite; animation-delay: -2s;
+}
+.hero-float-card .dot { width: 44px; height: 44px; border-radius: 12px; background: var(--grad); display: grid; place-items: center; color: #fff; font-size: 1.2rem; }
+.hero-float-card b { display: block; font-size: .95rem; }
+.hero-float-card small { color: var(--muted); }
+
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(.92) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+/* ---------- Sections ---------- */
+.section { padding: 80px 0; }
+.section.tight { padding-top: 40px; }
+.section-head { text-align: center; max-width: 680px; margin: 0 auto 50px; }
+.section-head .eyebrow {
+  display: inline-block; font-weight: 700; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; margin-bottom: 10px;
+}
+.section-head h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); margin-bottom: 12px; }
+.section-head p { color: var(--muted); }
+.section-foot { text-align: center; margin-top: 46px; }
+
+.page-header { position: relative; overflow: hidden; background: var(--grad); color: #fff; padding: 64px 0 80px; text-align: center; }
+.page-header::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 44px; background: var(--bg); clip-path: ellipse(60% 100% at 50% 100%); }
+.page-header .container { position: relative; z-index: 2; }
+.page-header h1 { color: #fff; font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 10px; }
+.page-header p { opacity: .92; max-width: 560px; margin-inline: auto; }
+
+/* ---------- Category tiles ---------- */
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cat-tile {
+  position: relative; padding: 30px 24px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; overflow: hidden;
+}
+.cat-tile::before { content: ''; position: absolute; inset: 0; background: var(--grad); opacity: 0; transition: opacity .3s ease; }
+.cat-tile > * { position: relative; z-index: 1; transition: color .3s ease; }
+.cat-tile:hover { transform: translateY(-8px); box-shadow: var(--shadow); border-color: transparent; }
+.cat-tile:hover::before { opacity: 1; }
+.cat-tile:hover h3, .cat-tile:hover p { color: #fff; }
+.cat-icon { width: 58px; height: 58px; border-radius: 16px; background: var(--grad-soft); display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 16px; }
+.cat-tile h3 { font-size: 1.2rem; margin-bottom: 4px; }
+.cat-tile p { color: var(--muted); font-size: .92rem; }
+
+/* ---------- Steps ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.step { text-align: center; padding: 34px 26px; border-radius: var(--radius); background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease; }
+.step:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.step-num { width: 58px; height: 58px; margin: 0 auto 18px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1.3rem; box-shadow: 0 10px 22px rgba(124, 58, 237, .35); }
+.step h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.step p { color: var(--muted); font-size: .95rem; }
+
+/* ---------- CTA ---------- */
+.cta { border-radius: 28px; background: var(--grad); color: #fff; text-align: center; padding: 64px 28px; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
+.cta::before, .cta::after { content: ''; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .12); }
+.cta::before { width: 260px; height: 260px; top: -90px; left: -70px; }
+.cta::after { width: 320px; height: 320px; bottom: -150px; right: -80px; }
+.cta > * { position: relative; z-index: 1; }
+.cta h2 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 12px; }
+.cta p { opacity: .92; max-width: 520px; margin: 0 auto 28px; }
+
+/* ---------- Event cards ---------- */
+.events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
+.event-card {
+  display: flex; flex-direction: column; background: #fff; border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); box-shadow: var(--shadow-sm);
+  transition: transform .35s ease, box-shadow .35s ease;
+  animation: fadeUp .6s ease both; animation-delay: calc(var(--i, 0) * 70ms);
+}
+.event-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); }
+.card-img { position: relative; height: 210px; overflow: hidden; background: var(--grad-soft); }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.event-card:hover .card-img img { transform: scale(1.1); }
+.card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(30, 27, 75, .55)); }
+.tag {
+  position: absolute; z-index: 2; top: 14px; left: 14px; padding: 6px 14px; border-radius: 999px;
+  font-size: .75rem; font-weight: 700; letter-spacing: .04em; color: #fff; backdrop-filter: blur(6px);
+}
+.tag-technical { background: rgba(37, 99, 235, .92); }
+.tag-cultural { background: rgba(236, 72, 153, .92); }
+.tag-sports { background: rgba(5, 150, 105, .92); }
+.tag-workshop { background: rgba(124, 58, 237, .92); }
+.date-badge {
+  position: absolute; z-index: 2; top: 14px; right: 14px; background: #fff; border-radius: 14px; text-align: center;
+  padding: 6px 12px; line-height: 1.1; box-shadow: var(--shadow-sm);
+}
+.date-badge b { display: block; font-family: 'Poppins', sans-serif; font-size: 1.25rem; color: var(--ink); }
+.date-badge small { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--pink); }
+.card-body { display: flex; flex-direction: column; flex: 1; padding: 22px 22px 24px; }
+.card-body h3 { font-size: 1.2rem; margin-bottom: 10px; }
+.card-meta { list-style: none; display: grid; gap: 6px; margin-bottom: 14px; font-size: .9rem; color: var(--muted); }
+.card-meta li { display: flex; gap: 8px; align-items: flex-start; }
+.card-desc { font-size: .93rem; color: var(--text); margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.seat-row { display: flex; align-items: center; justify-content: space-between; margin-top: auto; margin-bottom: 16px; font-size: .85rem; font-weight: 600; }
+.seat-pill { padding: 4px 12px; border-radius: 999px; background: rgba(5, 150, 105, .12); color: var(--success); }
+.seat-pill.low { background: rgba(217, 119, 6, .14); color: var(--warning); }
+.seat-pill.full { background: rgba(220, 38, 38, .12); color: var(--danger); }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.card-actions .btn { padding: 11px 12px; font-size: .88rem; }
+
+/* ---------- Toolbar ---------- */
+.toolbar {
+  position: relative; z-index: 5; margin-top: -34px; background: #fff; border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: var(--shadow); padding: 22px; display: grid; gap: 18px;
+}
+.toolbar-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.search-box { position: relative; flex: 1 1 280px; }
+.search-box .icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.search-box input, .select-box select {
+  width: 100%; padding: 13px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg); outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.search-box input { padding-left: 46px; }
+.search-box input:focus, .select-box select:focus { border-color: var(--purple); background: #fff; box-shadow: 0 0 0 4px rgba(124, 58, 237, .14); }
+.select-box { flex: 0 0 230px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  padding: 9px 20px; border-radius: 999px; border: 2px solid var(--border); background: #fff; font-weight: 600; font-size: .9rem; color: var(--text);
+  transition: all .25s ease;
+}
+.chip:hover { border-color: var(--purple); color: var(--purple); transform: translateY(-2px); }
+.chip.active { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 8px 20px rgba(124, 58, 237, .32); }
+.chip .count { opacity: .75; font-weight: 500; margin-left: 4px; }
+.result-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 34px 0 24px; }
+.result-bar p { color: var(--muted); }
+.result-bar p b { color: var(--ink); }
+
+.empty {
+  text-align: center; padding: 70px 24px; border-radius: var(--radius); background: #fff; border: 2px dashed #d8cffa;
+}
+.empty .big { font-size: 3.4rem; margin-bottom: 12px; }
+.empty h3 { margin-bottom: 8px; }
+.empty p { color: var(--muted); margin-bottom: 22px; }
+
+/* ---------- Event details ---------- */
+.details-wrap { padding: 40px 0 80px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .9rem; color: var(--muted); margin-bottom: 22px; }
+.crumbs a:hover { color: var(--purple); }
+.details-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 34px; align-items: start; }
+.details-hero { position: relative; border-radius: 26px; overflow: hidden; box-shadow: var(--shadow-lg); height: 420px; animation: pop .6s ease both; }
+.details-hero img { width: 100%; height: 100%; object-fit: cover; }
+.details-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(30, 27, 75, .75)); }
+.details-hero .tag { top: 20px; left: 20px; font-size: .82rem; padding: 8px 18px; }
+.details-hero h1 { position: absolute; z-index: 2; left: 28px; right: 28px; bottom: 26px; color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.4rem); text-shadow: 0 4px 18px rgba(0, 0, 0, .35); }
+.panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 30px; margin-top: 26px; }
+.panel h2 { font-size: 1.35rem; margin-bottom: 14px; }
+.panel p { margin-bottom: 12px; }
+.highlights { list-style: none; display: grid; gap: 10px; }
+.highlights li { display: flex; gap: 12px; align-items: flex-start; }
+.highlights li::before { content: '✓'; flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 700; margin-top: 2px; }
+.info-card { position: sticky; top: calc(var(--nav-h) + 20px); background: #fff; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; animation: pop .6s .1s ease both; }
+.info-card h2 { font-size: 1.25rem; margin-bottom: 18px; }
+.info-list { list-style: none; display: grid; gap: 16px; margin-bottom: 24px; }
+.info-list li { display: flex; gap: 14px; align-items: center; }
+.info-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: var(--grad-soft); display: grid; place-items: center; font-size: 1.3rem; }
+.info-list small { display: block; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.info-list b { color: var(--ink); font-weight: 600; }
+.progress { height: 10px; border-radius: 999px; background: #ede9fe; overflow: hidden; margin: 8px 0 6px; }
+.progress > span { display: block; height: 100%; border-radius: 999px; background: var(--grad); transition: width .8s ease; }
+.seat-meta { display: flex; justify-content: space-between; font-size: .82rem; color: var(--muted); margin-bottom: 20px; }
+.info-card .btn + .btn { margin-top: 12px; }
+.notice { padding: 12px 16px; border-radius: 12px; font-size: .9rem; margin-bottom: 16px; font-weight: 500; }
+.notice.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+.notice.danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* ---------- Registration form ---------- */
+.reg-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 34px; align-items: start; padding: 20px 0 90px; }
+.form-card { background: #fff; border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); padding: 38px; animation: pop .6s ease both; }
+.form-card h2 { font-size: 1.5rem; margin-bottom: 6px; }
+.form-card > p { color: var(--muted); margin-bottom: 26px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label { font-weight: 600; font-size: .9rem; color: var(--ink); }
+.form-group label .req { color: var(--pink); }
+.form-group input, .form-group select {
+  width: 100%; padding: 13px 16px; border-radius: 14px; border: 2px solid var(--border); background: var(--bg); outline: none;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--purple); background: #fff; box-shadow: 0 0 0 4px rgba(124, 58, 237, .14); }
+.form-group input.invalid, .form-group select.invalid { border-color: var(--danger); background: #fef2f2; }
+.form-group input.invalid:focus, .form-group select.invalid:focus { box-shadow: 0 0 0 4px rgba(220, 38, 38, .14); }
+.field-error { min-height: 18px; font-size: .8rem; color: var(--danger); font-weight: 500; }
+.form-error-box { display: none; margin-bottom: 20px; padding: 14px 18px; border-radius: 14px; background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-weight: 500; font-size: .92rem; }
+.form-error-box.show { display: block; animation: pop .3s ease both; }
+.form-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.form-actions .btn-primary { flex: 1 1 220px; }
+.summary-card { position: sticky; top: calc(var(--nav-h) + 20px); background: #fff; border: 1px solid var(--border); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden; animation: pop .6s .1s ease both; }
+.summary-img { height: 190px; background: var(--grad-soft); position: relative; }
+.summary-img img { width: 100%; height: 100%; object-fit: cover; }
+.summary-body { padding: 24px; }
+.summary-body h3 { font-size: 1.2rem; margin-bottom: 14px; }
+.summary-body ul { list-style: none; display: grid; gap: 10px; font-size: .93rem; }
+.summary-body li { display: flex; gap: 10px; }
+.summary-empty { padding: 40px 24px; text-align: center; color: var(--muted); }
+
+/* ---------- My registrations ---------- */
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
+.stat-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; box-shadow: var(--shadow-sm); display: flex; align-items: center; gap: 16px; }
+.stat-box .ico { width: 54px; height: 54px; border-radius: 16px; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 1.5rem; flex: none; }
+.stat-box b { display: block; font-family: 'Poppins', sans-serif; font-size: 1.5rem; color: var(--ink); line-height: 1.15; }
+.stat-box span { color: var(--muted); font-size: .85rem; }
+.reg-list { display: grid; gap: 22px; }
+.reg-card {
+  display: grid; grid-template-columns: 240px 1fr; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow-sm); transition: transform .3s ease, box-shadow .3s ease; animation: fadeUp .5s ease both; animation-delay: calc(var(--i, 0) * 70ms);
+}
+.reg-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.reg-img { position: relative; min-height: 190px; background: var(--grad-soft); }
+.reg-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.reg-body { padding: 24px 26px; display: flex; flex-direction: column; gap: 14px; }
+.reg-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.reg-top h3 { font-size: 1.25rem; }
+.reg-id { font-size: .78rem; font-weight: 700; letter-spacing: .06em; padding: 5px 12px; border-radius: 999px; background: var(--grad-soft); color: var(--purple-dark); }
+.reg-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 22px; font-size: .9rem; }
+.reg-details div small { display: block; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+.reg-details div b { color: var(--ink); font-weight: 600; word-break: break-word; }
+.reg-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+
+/* ---------- Modal ---------- */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 300; background: rgba(30, 27, 75, .6); backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn .25s ease both; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal { width: min(460px, 100%); background: #fff; border-radius: 26px; padding: 38px 32px 32px; text-align: center; box-shadow: var(--shadow-lg); animation: pop .35s ease both; }
+.modal-icon { width: 76px; height: 76px; margin: 0 auto 18px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; }
+.modal-icon.success { background: linear-gradient(135deg, #34d399, #059669); color: #fff; box-shadow: 0 12px 28px rgba(5, 150, 105, .4); }
+.modal-icon.danger { background: #fee2e2; }
+.modal h3 { font-size: 1.5rem; margin-bottom: 10px; }
+.modal p { color: var(--muted); margin-bottom: 8px; }
+.modal .ref { display: inline-block; margin: 8px 0 22px; padding: 6px 16px; border-radius: 999px; background: var(--grad-soft); color: var(--purple-dark); font-weight: 700; letter-spacing: .06em; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
+
+/* ---------- Toast ---------- */
+.toast-wrap { position: fixed; z-index: 400; right: 22px; bottom: 22px; display: grid; gap: 12px; }
+.toast {
+  min-width: 260px; max-width: 360px; padding: 14px 20px; border-radius: 14px; background: #fff; color: var(--ink); font-weight: 500;
+  box-shadow: var(--shadow-lg); border-left: 5px solid var(--purple); animation: slideIn .4s ease both;
+}
+.toast.success { border-left-color: var(--success); }
+.toast.error { border-left-color: var(--danger); }
+.toast.leaving { animation: slideOut .35s ease both; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideOut { to { opacity: 0; transform: translateX(40px); } }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--ink); color: #c7c3ea; margin-top: auto; }
+.footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; padding: 60px 0 40px; }
+.footer .logo { color: #fff; margin-bottom: 14px; }
+.footer p { max-width: 340px; font-size: .93rem; }
+.footer h4 { color: #fff; font-size: 1rem; margin-bottom: 16px; }
+.footer ul { list-style: none; display: grid; gap: 10px; font-size: .93rem; }
+.footer ul a { transition: color .25s ease, padding .25s ease; }
+.footer ul a:hover { color: #f9a8d4; padding-left: 6px; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 20px 0; text-align: center; font-size: .86rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .details-grid, .reg-layout { grid-template-columns: 1fr; }
+  .info-card, .summary-card { position: static; }
+}
+
+@media (max-width: 820px) {
+  .nav-toggle { display: flex; }
+  .nav-links {
+    position: absolute; top: var(--nav-h); left: 0; right: 0; background: #fff; flex-direction: column; align-items: stretch; gap: 4px;
+    padding: 16px 4%; border-bottom: 1px solid var(--border); box-shadow: var(--shadow);
+    max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; padding-block: 0;
+    transition: max-height .4s ease, opacity .3s ease, padding .3s ease, visibility .3s;
+  }
+  .nav-links.open { max-height: 440px; opacity: 1; visibility: visible; padding-block: 16px; }
+  .nav-links a:not(.btn) { padding: 14px 18px; border-radius: 14px; }
+  .nav-links .btn { margin: 8px 0 0; }
+  .steps { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+  .reg-card { grid-template-columns: 1fr; }
+  .reg-img { min-height: 180px; }
+}
+
+@media (max-width: 640px) {
+  .hero { padding: 60px 0 100px; }
+  .section { padding: 56px 0; }
+  .cat-grid { grid-template-columns: 1fr; }
+  .events-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 26px 20px; }
+  .select-box { flex: 1 1 100%; }
+  .details-hero { height: 300px; }
+  .panel, .info-card { padding: 22px; }
+  .toast-wrap { left: 14px; right: 14px; bottom: 14px; }
+  .toast { max-width: none; }
+  .hero-stats { gap: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+
+/* ---------- Single-page view switching ---------- */
+.view { animation: fadeUp .45s ease both; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#/" class="logo" aria-label="CampusVibe home"><span class="logo-mark">✦</span>Campus<span class="accent">Vibe</span></a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#/" data-nav="home">Home</a>
+        <a href="#/events" data-nav="events">Events</a>
+        <a href="#/my-registrations" data-nav="my-registrations">My Registrations <span class="nav-badge" id="navBadge" hidden>0</span></a>
+        <a href="#/register" class="btn btn-primary btn-sm">Register Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HOME ============ -->
+    <section class="view" id="view-home" hidden>
+      <section class="hero">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="hero-pill">🎉 Your campus, all in one place</span>
+            <h1>Discover. Register. <span class="hl">Experience</span> campus life.</h1>
+            <p class="lead">CampusVibe brings every hackathon, concert, tournament and workshop together so you never miss what matters. Browse, pick and register in under a minute.</p>
+            <div class="hero-actions">
+              <a href="#/events" class="btn btn-light">Explore Events →</a>
+              <a href="#/my-registrations" class="btn btn-ghost-light">My Registrations</a>
+            </div>
+            <div class="hero-stats">
+              <div><strong id="statEvents">12+</strong><span>Upcoming events</span></div>
+              <div><strong id="statCategories">4</strong><span>Categories</span></div>
+              <div><strong id="statSeats">1,800+</strong><span>Seats to grab</span></div>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-photo p1"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=900&q=80" alt=""></div>
+            <div class="hero-photo p2"><img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=900&q=80" alt=""></div>
+            <div class="hero-float-card"><span class="dot">🎟️</span><div><b>Seats update live</b><small>Register &amp; cancel anytime</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Featured</span>
+            <h2>Events you won't want to miss</h2>
+            <p>Hand-picked highlights from this season's campus calendar.</p>
+          </div>
+          <div class="events-grid" id="featuredEvents"></div>
+          <div class="section-foot"><a href="#/events" class="btn btn-primary">View All Events</a></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:20px">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Browse by interest</span>
+            <h2>Find your vibe</h2>
+            <p>Pick a category and jump straight to events that match what you love.</p>
+          </div>
+          <div class="cat-grid" id="categoryTiles"></div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:20px">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">How it works</span>
+            <h2>Three steps to your next event</h2>
+          </div>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><h3>Discover</h3><p>Search by name, filter by category and sort by date to find the perfect event.</p></div>
+            <div class="step"><div class="step-num">2</div><h3>Register</h3><p>Fill a quick form with your details. We check everything and block duplicate sign-ups.</p></div>
+            <div class="step"><div class="step-num">3</div><h3>Manage</h3><p>See all your registrations in one place and cancel any time to release your seat.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-top:20px">
+        <div class="container">
+          <div class="cta">
+            <h2>Ready to make this semester unforgettable?</h2>
+            <p>Seats are limited and the popular events fill up fast. Reserve yours today.</p>
+            <a href="#/events" class="btn btn-light">Browse Events</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ EVENTS ============ -->
+    <section class="view" id="view-events" hidden>
+      <section class="page-header">
+        <div class="container">
+          <h1>Upcoming Campus Events</h1>
+          <p>Search, filter and sort to find the event that fits your interests and your calendar.</p>
+        </div>
+      </section>
+      <div class="container">
+        <div class="toolbar">
+          <div class="toolbar-row">
+            <div class="search-box">
+              <span class="icon" aria-hidden="true">🔍</span>
+              <input type="search" id="searchInput" placeholder="Search events by name…" aria-label="Search events by name" autocomplete="off">
+            </div>
+            <div class="select-box">
+              <select id="sortSelect" aria-label="Sort events by date">
+                <option value="asc">Date: Earliest first</option>
+                <option value="desc">Date: Latest first</option>
+              </select>
+            </div>
+          </div>
+          <div class="chips" id="categoryChips" role="group" aria-label="Filter by category"></div>
+        </div>
+        <div class="result-bar"><p id="resultCount" aria-live="polite"></p></div>
+        <div class="events-grid" id="eventsGrid"></div>
+        <div class="empty" id="emptyEvents" hidden>
+          <div class="big">😕</div>
+          <h3>No events match your search</h3>
+          <p>Try a different name or choose another category.</p>
+          <button type="button" class="btn btn-primary" id="clearFilters">Clear all filters</button>
+        </div>
+      </div>
+      <div style="height:80px"></div>
+    </section>
+
+    <!-- ============ EVENT DETAILS ============ -->
+    <section class="view" id="view-event" hidden>
+      <div class="container details-wrap" id="detailsRoot"></div>
+    </section>
+
+    <!-- ============ REGISTER ============ -->
+    <section class="view" id="view-register" hidden>
+      <section class="page-header">
+        <div class="container">
+          <h1>Event Registration</h1>
+          <p>Fill in your details to secure your seat. It only takes a minute.</p>
+        </div>
+      </section>
+      <div class="container reg-layout">
+        <div class="form-card">
+          <h2>Student details</h2>
+          <p>Fields marked <span style="color:var(--pink)">*</span> are required.</p>
+          <div class="form-error-box" id="formError" role="alert"></div>
+          <form id="registerForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="eventId">Event <span class="req">*</span></label>
+                <select id="eventId" name="eventId" required></select>
+                <span class="field-error" data-error-for="eventId"></span>
+              </div>
+              <div class="form-group">
+                <label for="name">Student name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="e.g. Priya Sharma" autocomplete="name" required>
+                <span class="field-error" data-error-for="name"></span>
+              </div>
+              <div class="form-group">
+                <label for="email">Email address <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@college.edu" autocomplete="email" required>
+                <span class="field-error" data-error-for="email"></span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone number <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" inputmode="numeric" required>
+                <span class="field-error" data-error-for="phone"></span>
+              </div>
+              <div class="form-group">
+                <label for="college">College <span class="req">*</span></label>
+                <input type="text" id="college" name="college" placeholder="Your college name" autocomplete="organization" required>
+                <span class="field-error" data-error-for="college"></span>
+              </div>
+              <div class="form-group full">
+                <label for="department">Department <span class="req">*</span></label>
+                <select id="department" name="department" required></select>
+                <span class="field-error" data-error-for="department"></span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="submitBtn">Confirm Registration</button>
+              <a href="#/events" class="btn btn-outline">Browse Events</a>
+            </div>
+          </form>
+        </div>
+        <aside class="summary-card" id="eventSummary" aria-label="Selected event summary"></aside>
+      </div>
+    </section>
+
+    <!-- ============ MY REGISTRATIONS ============ -->
+    <section class="view" id="view-my-registrations" hidden>
+      <section class="page-header">
+        <div class="container">
+          <h1>My Registrations</h1>
+          <p>All the events you've signed up for, in one place. Cancel any time to release your seat.</p>
+        </div>
+      </section>
+      <div class="container" style="padding-bottom:90px">
+        <div class="stats-row" id="regStats" hidden></div>
+        <div class="reg-list" id="regList" hidden></div>
+        <div class="empty" id="emptyRegs" hidden>
+          <div class="big">🎟️</div>
+          <h3>No registrations yet</h3>
+          <p>You haven't registered for any events. Find something you love and grab your seat.</p>
+          <a href="#/events" class="btn btn-primary">Explore Events</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ MODALS ============ -->
+  <div class="modal-overlay" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal">
+      <div class="modal-icon success">✓</div>
+      <h3 id="successTitle">You're registered!</h3>
+      <p><strong id="successName"></strong>, your seat for</p>
+      <p><strong id="successEvent"></strong></p>
+      <p>is confirmed.</p>
+      <span class="ref" id="successRef"></span>
+      <div class="modal-actions">
+        <a href="#/my-registrations" class="btn btn-primary">View My Registrations</a>
+        <button type="button" class="btn btn-outline" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cancelModal" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+    <div class="modal">
+      <div class="modal-icon danger">⚠️</div>
+      <h3 id="cancelTitle">Cancel registration?</h3>
+      <p id="cancelText">Your seat will be released.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" data-close-modal>Keep Registration</button>
+        <button type="button" class="btn btn-danger-solid" id="confirmCancel">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="#/" class="logo"><span class="logo-mark">✦</span>CampusVibe</a>
+        <p>The all-in-one campus event platform for discovering, registering and managing the events that make college life memorable.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#/">Home</a></li>
+          <li><a href="#/events">All Events</a></li>
+          <li><a href="#/register">Register</a></li>
+          <li><a href="#/my-registrations">My Registrations</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#/events?category=Technical">Technical</a></li>
+          <li><a href="#/events?category=Cultural">Cultural</a></li>
+          <li><a href="#/events?category=Sports">Sports</a></li>
+          <li><a href="#/events?category=Workshop">Workshop</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year">2026</span> CampusVibe. Built with HTML, CSS &amp; JavaScript.</div>
+  </footer>
+
+  <script>
+/* =========================================================
+   CampusVibe – Campus Event Management System
+   Vanilla JavaScript · LocalStorage persistence
+   One script powers every page. Each page declares itself with
+   <body data-page="..."> and every listener is attached exactly once.
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     Data
+     --------------------------------------------------------- */
+  var STORAGE_KEY = 'campusvibe_registrations_v1';
+
+  function img(id) {
+    return 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=1200&q=80';
+  }
+
+  // capacity = total seats, booked = seats already taken before any local registration
+  var EVENTS = [
+    {
+      id: 1, title: 'HackNova 2026 – 24 Hour Hackathon', category: 'Technical',
+      date: '2026-12-19', time: '09:00', venue: 'Innovation Lab, Block A', organizer: 'Coding Club',
+      capacity: 120, booked: 74, featured: true,
+      image: img('photo-1531482615713-2afd69097998'),
+      description: 'Form a team, pick a problem statement and build a working product in 24 non-stop hours. HackNova brings together the sharpest student developers, designers and product thinkers for a day and night of rapid prototyping, mentor sessions and live demos in front of an industry jury.',
+      highlights: ['Teams of 2 to 4 students from any department', 'Mentorship from industry engineers', 'Cash prizes and internship opportunities', 'Meals, snacks and energy drinks included']
+    },
+    {
+      id: 2, title: 'AI & Machine Learning Summit', category: 'Technical',
+      date: '2027-01-08', time: '10:00', venue: 'Main Auditorium', organizer: 'Department of Computer Science',
+      capacity: 200, booked: 131, featured: true,
+      image: img('photo-1540575467063-178a50c2df87'),
+      description: 'A full-day summit exploring where artificial intelligence is heading. Hear keynote talks from researchers and practitioners, watch live model demos and join panel discussions on building a career in AI, responsible AI and real-world deployment.',
+      highlights: ['Keynotes from leading AI practitioners', 'Live demonstrations of modern ML systems', 'Panel on careers and research paths', 'Networking lunch with speakers']
+    },
+    {
+      id: 3, title: 'Rhythm Fest – Annual Music Night', category: 'Cultural',
+      date: '2026-12-22', time: '17:30', venue: 'Open Air Theatre', organizer: 'Cultural Committee',
+      capacity: 500, booked: 342, featured: true,
+      image: img('photo-1514525253161-7a46d19cd819'),
+      description: 'The biggest music night of the semester. Student bands, solo vocalists and a headlining guest act take the stage under the lights for an evening of live performances, food stalls and unforgettable memories with your whole campus.',
+      highlights: ['Live performances by student bands', 'Headlining guest artist', 'Food and merchandise stalls', 'Open to all departments and years']
+    },
+    {
+      id: 4, title: 'Inter-College Cricket Championship', category: 'Sports',
+      date: '2027-01-12', time: '08:00', venue: 'College Cricket Ground', organizer: 'Department of Sports',
+      capacity: 64, booked: 40, featured: false,
+      image: img('photo-1531415074968-036ba1b575da'),
+      description: 'Sixteen colleges, one trophy. The championship follows a knockout format with day matches under the sun and floodlit finals. Register as a player or as part of the support squad and be part of the campus roar.',
+      highlights: ['Knockout format over three days', 'Certified umpires and scorers', 'Trophies for winners and runners-up', 'Player kits and refreshments provided']
+    },
+    {
+      id: 5, title: 'UI/UX Design Workshop', category: 'Workshop',
+      date: '2026-12-16', time: '14:00', venue: 'Design Studio, Block C', organizer: 'Design Club',
+      capacity: 40, booked: 29, featured: true,
+      image: img('photo-1561070791-2526d30994b8'),
+      description: 'A hands-on workshop that takes you from user research to a polished, clickable prototype. Learn design thinking, wireframing, colour and typography principles, and finish the session with a portfolio-ready mobile app screen.',
+      highlights: ['Hands-on prototyping in Figma', 'Design thinking framework', 'Portfolio review from professional designers', 'Participation certificate']
+    },
+    {
+      id: 6, title: 'Nritya Utsav – Classical Dance Night', category: 'Cultural',
+      date: '2027-01-15', time: '18:00', venue: 'Main Auditorium', organizer: 'Fine Arts Society',
+      capacity: 250, booked: 118, featured: false,
+      image: img('photo-1508700115892-45ecd05ae2ad'),
+      description: 'An evening celebrating India\'s classical and folk dance traditions. Watch solo and ensemble performances by students and invited artists, followed by an interactive session where you can learn basic steps from the performers.',
+      highlights: ['Bharatanatyam, Kathak and folk performances', 'Interactive learning session', 'Traditional costume showcase', 'Refreshments after the show']
+    },
+    {
+      id: 7, title: 'RoboWars – Robotics Challenge', category: 'Technical',
+      date: '2027-01-22', time: '10:00', venue: 'Robotics Lab, Block B', organizer: 'Robotics Club',
+      capacity: 60, booked: 37, featured: false,
+      image: img('photo-1485827404703-89b55fcc595e'),
+      description: 'Build, program and battle. Teams bring their own bots to compete in obstacle courses, line following and head-to-head arena rounds. Whether you are a first-time builder or a seasoned maker, there is a category for you.',
+      highlights: ['Three competition categories', 'Arena judged by faculty and alumni', 'Workshop on sensor integration', 'Component discounts for participants']
+    },
+    {
+      id: 8, title: 'Basketball Slam 3v3', category: 'Sports',
+      date: '2026-12-27', time: '16:00', venue: 'Indoor Stadium', organizer: 'Basketball Club',
+      capacity: 100, booked: 98, featured: false,
+      image: img('photo-1546519638-68e109498ffc'),
+      description: 'Fast, loud and competitive. The 3v3 Slam is a one-day street-style basketball tournament with quick games, a live DJ and a slam dunk showcase at halftime of the final. Only a handful of spots remain, so grab yours quickly.',
+      highlights: ['Fast-paced 3v3 street format', 'Slam dunk showcase', 'Live DJ and commentary', 'Medals for top three teams']
+    },
+    {
+      id: 9, title: 'Full-Stack Web Development Bootcamp', category: 'Workshop',
+      date: '2027-01-05', time: '10:00', venue: 'Computer Centre, Lab 2', organizer: 'Developer Student Club',
+      capacity: 50, booked: 31, featured: true,
+      image: img('photo-1517694712202-14dd9538aa97'),
+      description: 'Go from zero to deployed in a single day. Build a responsive web app with HTML, CSS and JavaScript, connect it to local storage and publish it live on the internet. Bring your laptop and leave with a project you can show recruiters.',
+      highlights: ['Build and deploy a real project', 'Responsive layouts and modern CSS', 'Clean JavaScript and DOM fundamentals', 'Take-home project template']
+    },
+    {
+      id: 10, title: 'Art & Photography Expo', category: 'Cultural',
+      date: '2027-02-02', time: '11:00', venue: 'Exhibition Hall', organizer: 'Photography Society',
+      capacity: 150, booked: 52, featured: false,
+      image: img('photo-1513364776144-60967b0f800f'),
+      description: 'A two-day gallery of paintings, sketches, digital art and photographs created by students. Meet the artists, vote for your favourite piece and attend a live portrait session and a photo-walk around the campus.',
+      highlights: ['Over 200 student artworks on display', 'Live sketching and portrait corner', 'Guided campus photo-walk', 'People\'s choice award']
+    },
+    {
+      id: 11, title: 'Run for Unity – 5K Campus Marathon', category: 'Sports',
+      date: '2027-02-08', time: '06:00', venue: 'Main Gate Starting Point', organizer: 'NSS Unit',
+      capacity: 300, booked: 143, featured: false,
+      image: img('photo-1452626038306-9aae5e071dd3'),
+      description: 'Lace up for a good cause. The 5K marathon winds through the campus and nearby streets, with hydration points, live music at the finish line and a medal for every finisher. All proceeds support local education drives.',
+      highlights: ['5K route with hydration points', 'Finisher medals and t-shirts', 'Warm-up session with a fitness coach', 'Proceeds go to a student scholarship fund']
+    },
+    {
+      id: 12, title: 'Startup Pitch & Entrepreneurship Workshop', category: 'Workshop',
+      date: '2027-02-12', time: '13:00', venue: 'Seminar Hall 2', organizer: 'E-Cell',
+      capacity: 70, booked: 33, featured: false,
+      image: img('photo-1552664730-d307ca884978'),
+      description: 'Learn how to turn an idea into a pitch investors listen to. Founders and investors walk you through validation, business models and storytelling, then you get to pitch your own idea in a friendly practice round with live feedback.',
+      highlights: ['Talks by founders and investors', 'Practice pitch with live feedback', 'Business model canvas template', 'Best pitch wins incubation support']
+    }
+  ];
+
+  var CATEGORIES = ['Technical', 'Cultural', 'Sports', 'Workshop'];
+  var DEPARTMENTS = ['Computer Science', 'Information Technology', 'Electronics & Communication', 'Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Business Administration', 'Commerce', 'Arts & Humanities', 'Science', 'Other'];
+
+  var FALLBACK_IMG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#2563eb"/><stop offset="1" stop-color="#ec4899"/>' +
+    '</linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/>' +
+    '<circle cx="980" cy="160" r="170" fill="#fff" opacity=".12"/><circle cx="170" cy="660" r="210" fill="#fff" opacity=".1"/>' +
+    '<text x="600" y="430" font-family="Arial,sans-serif" font-size="84" font-weight="700" fill="#fff" text-anchor="middle">CampusVibe</text></svg>'
+  );
+
+  var CATEGORY_ICONS = { Technical: '💻', Cultural: '🎭', Sports: '🏆', Workshop: '🛠️' };
+  var CATEGORY_TEXT = {
+    Technical: 'Hackathons, summits and robotics',
+    Cultural: 'Music, dance, art and festivals',
+    Sports: 'Tournaments, marathons and matches',
+    Workshop: 'Hands-on skill-building sessions'
+  };
+
+  /* ---------------------------------------------------------
+     Helpers
+     --------------------------------------------------------- */
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function esc(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function parseDate(iso) {
+    var p = iso.split('-');
+    return new Date(+p[0], +p[1] - 1, +p[2]);
+  }
+
+  function eventStamp(ev) {
+    var d = ev.date.split('-'), t = ev.time.split(':');
+    return new Date(+d[0], +d[1] - 1, +d[2], +t[0], +t[1]).getTime();
+  }
+
+  function fmtDate(iso) {
+    return parseDate(iso).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
+
+  function fmtDateLong(iso) {
+    return parseDate(iso).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  function fmtTime(t) {
+    var p = t.split(':'), h = +p[0], m = p[1];
+    var suffix = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return h + ':' + m + ' ' + suffix;
+  }
+
+  function fmtStamp(iso) {
+    return new Date(iso).toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function getParam(name) {
+    return new URLSearchParams(window.location.search).get(name);
+  }
+
+  function getEvent(id) {
+    var n = parseInt(id, 10);
+    for (var i = 0; i < EVENTS.length; i++) if (EVENTS[i].id === n) return EVENTS[i];
+    return null;
+  }
+
+  function isPast(ev) {
+    var d = ev.date.split('-');
+    return new Date(+d[0], +d[1] - 1, +d[2], 23, 59, 59).getTime() < Date.now();
+  }
+
+  /* ---------------------------------------------------------
+     LocalStorage layer
+     --------------------------------------------------------- */
+  function loadRegs() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRegs(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      return true;
+    } catch (e) {
+      toast('Could not save data. Please enable browser storage.', 'error');
+      return false;
+    }
+  }
+
+  function regsForEvent(eventId) {
+    return loadRegs().filter(function (r) { return r.eventId === eventId; });
+  }
+
+  // Available seats are always derived from stored registrations, so
+  // registering and cancelling can never drift out of sync.
+  function seatsLeft(ev) {
+    return Math.max(0, ev.capacity - ev.booked - regsForEvent(ev.id).length);
+  }
+
+  function seatState(ev) {
+    var left = seatsLeft(ev);
+    if (left === 0) return { cls: 'full', text: 'Sold out', left: left };
+    if (left <= 10) return { cls: 'low', text: 'Only ' + left + ' seats left', left: left };
+    return { cls: '', text: left + ' seats available', left: left };
+  }
+
+  /* ---------------------------------------------------------
+     UI helpers
+     --------------------------------------------------------- */
+  function toast(message, type) {
+    var wrap = $('.toast-wrap');
+    if (!wrap) {
+      wrap = document.createElement('div');
+      wrap.className = 'toast-wrap';
+      wrap.setAttribute('role', 'status');
+      wrap.setAttribute('aria-live', 'polite');
+      document.body.appendChild(wrap);
+    }
+    var el = document.createElement('div');
+    el.className = 'toast ' + (type || '');
+    el.textContent = message;
+    wrap.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('leaving');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 350);
+    }, 3400);
+  }
+
+  function openModal(modal) {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var focusable = $('button, a', modal);
+    if (focusable) focusable.focus();
+  }
+
+  function closeModal(modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function tagClass(cat) { return 'tag-' + cat.toLowerCase(); }
+
+  function eventCardHTML(ev, index) {
+    var seat = seatState(ev);
+    var d = parseDate(ev.date);
+    var day = d.getDate();
+    var month = d.toLocaleDateString('en-IN', { month: 'short' });
+    var past = isPast(ev);
+    var canRegister = seat.left > 0 && !past;
+    var registerBtn = canRegister
+      ? '<a class="btn btn-primary" href="#/register/' + ev.id + '">Register Now</a>'
+      : '<span class="btn is-disabled" aria-disabled="true">' + (past ? 'Closed' : 'Sold Out') + '</span>';
+
+    return '' +
+      '<article class="event-card" style="--i:' + index + '">' +
+        '<div class="card-img">' +
+          '<img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '" loading="lazy">' +
+          '<span class="tag ' + tagClass(ev.category) + '">' + esc(ev.category) + '</span>' +
+          '<div class="date-badge"><b>' + day + '</b><small>' + esc(month) + '</small></div>' +
+        '</div>' +
+        '<div class="card-body">' +
+          '<h3>' + esc(ev.title) + '</h3>' +
+          '<ul class="card-meta">' +
+            '<li><span>🕒</span><span>' + esc(fmtDate(ev.date)) + ' · ' + esc(fmtTime(ev.time)) + '</span></li>' +
+            '<li><span>📍</span><span>' + esc(ev.venue) + '</span></li>' +
+          '</ul>' +
+          '<p class="card-desc">' + esc(ev.description) + '</p>' +
+          '<div class="seat-row"><span>🎟️ Seats</span><span class="seat-pill ' + seat.cls + '">' + esc(seat.text) + '</span></div>' +
+          '<div class="card-actions">' +
+            '<a class="btn btn-outline" href="#/event/' + ev.id + '">View Details</a>' +
+            registerBtn +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  /* ---------------------------------------------------------
+     Shared UI: nav, badge, image fallback
+     --------------------------------------------------------- */
+  var currentView = '';
+  var pendingId = null;
+  var api = {};
+
+  function updateNavBadge() {
+    var badge = $('#navBadge');
+    if (!badge) return;
+    var n = loadRegs().length;
+    badge.textContent = n;
+    badge.hidden = n === 0;
+  }
+
+  function setNavOpen(open) {
+    var links = $('#navLinks'), toggle = $('#navToggle');
+    links.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  function initGlobal() {
+    var toggle = $('#navToggle');
+    var links = $('#navLinks');
+
+    toggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setNavOpen(!links.classList.contains('open'));
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setNavOpen(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!links.contains(e.target) && !toggle.contains(e.target)) setNavOpen(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 820) setNavOpen(false);
+    });
+
+    // Escape closes the menu and any open dialog
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      setNavOpen(false);
+      ['successModal', 'cancelModal'].forEach(function (id) {
+        var m = $('#' + id);
+        if (m.classList.contains('open')) { pendingId = null; closeModal(m); }
+      });
+    });
+
+    // Broken remote images fall back to a branded gradient (capture phase: error does not bubble)
+    document.addEventListener('error', function (e) {
+      var t = e.target;
+      if (t && t.tagName === 'IMG' && !t.getAttribute('data-fb')) {
+        t.setAttribute('data-fb', '1');
+        t.src = FALLBACK_IMG;
+      }
+    }, true);
+
+    // Keep everything fresh if another tab changes registrations
+    window.addEventListener('storage', function (e) {
+      if (e.key !== STORAGE_KEY) return;
+      updateNavBadge();
+      if (currentView === 'my-registrations') api.renderRegs();
+    });
+
+    $('#year').textContent = new Date().getFullYear();
+    updateNavBadge();
+  }
+
+  /* ---------------------------------------------------------
+     View: Home
+     --------------------------------------------------------- */
+  function showHome() {
+    var featured = EVENTS.filter(function (e) { return e.featured; })
+      .sort(function (a, b) { return eventStamp(a) - eventStamp(b); })
+      .slice(0, 6);
+    $('#featuredEvents').innerHTML = featured.map(eventCardHTML).join('');
+
+    var totalSeats = EVENTS.reduce(function (sum, ev) { return sum + ev.capacity; }, 0);
+    $('#statEvents').textContent = EVENTS.length + '+';
+    $('#statCategories').textContent = CATEGORIES.length;
+    $('#statSeats').textContent = totalSeats.toLocaleString('en-IN') + '+';
+
+    $('#categoryTiles').innerHTML = CATEGORIES.map(function (cat) {
+      var n = EVENTS.filter(function (e) { return e.category === cat; }).length;
+      return '<a class="cat-tile" href="#/events?category=' + encodeURIComponent(cat) + '">' +
+        '<div class="cat-icon">' + CATEGORY_ICONS[cat] + '</div>' +
+        '<h3>' + cat + '</h3><p>' + CATEGORY_TEXT[cat] + ' · ' + n + ' events</p></a>';
+    }).join('');
+  }
+
+  /* ---------------------------------------------------------
+     View: Events (search · filter · sort)
+     --------------------------------------------------------- */
+  function setupEvents() {
+    var grid = $('#eventsGrid');
+    var searchInput = $('#searchInput');
+    var sortSelect = $('#sortSelect');
+    var chipWrap = $('#categoryChips');
+    var count = $('#resultCount');
+    var empty = $('#emptyEvents');
+    var state = { search: '', category: 'All', sort: 'asc' };
+
+    chipWrap.innerHTML = ['All'].concat(CATEGORIES).map(function (cat) {
+      var n = cat === 'All' ? EVENTS.length : EVENTS.filter(function (e) { return e.category === cat; }).length;
+      return '<button type="button" class="chip" data-category="' + cat + '">' + cat + '<span class="count">(' + n + ')</span></button>';
+    }).join('');
+
+    function getFiltered() {
+      var q = state.search.trim().toLowerCase();
+      var list = EVENTS.filter(function (ev) {
+        var catOk = state.category === 'All' || ev.category === state.category;
+        var nameOk = !q || ev.title.toLowerCase().indexOf(q) !== -1;
+        return catOk && nameOk;
+      });
+      list.sort(function (a, b) {
+        var diff = eventStamp(a) - eventStamp(b);
+        return state.sort === 'asc' ? diff : -diff;
+      });
+      return list;
+    }
+
+    function render() {
+      var list = getFiltered();
+      $$('.chip', chipWrap).forEach(function (c) {
+        var active = c.getAttribute('data-category') === state.category;
+        c.classList.toggle('active', active);
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      grid.innerHTML = list.map(eventCardHTML).join('');
+      grid.hidden = list.length === 0;
+      empty.hidden = list.length !== 0;
+      count.innerHTML = 'Showing <b>' + list.length + '</b> of <b>' + EVENTS.length + '</b> events' +
+        (state.category !== 'All' ? ' in <b>' + esc(state.category) + '</b>' : '') +
+        (state.search.trim() ? ' matching “<b>' + esc(state.search.trim()) + '</b>”' : '');
+    }
+
+    searchInput.addEventListener('input', function () { state.search = searchInput.value; render(); });
+    sortSelect.addEventListener('change', function () { state.sort = sortSelect.value; render(); });
+    chipWrap.addEventListener('click', function (e) {
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      state.category = chip.getAttribute('data-category');
+      render();
+    });
+    $('#clearFilters').addEventListener('click', function () {
+      state.search = ''; state.category = 'All'; state.sort = 'asc';
+      searchInput.value = ''; sortSelect.value = 'asc';
+      render();
+    });
+
+    // Called by the router every time the Events view is opened
+    api.showEvents = function (category) {
+      state.search = '';
+      state.sort = 'asc';
+      state.category = CATEGORIES.indexOf(category) !== -1 ? category : 'All';
+      searchInput.value = '';
+      sortSelect.value = 'asc';
+      render();
+    };
+  }
+
+  /* ---------------------------------------------------------
+     View: Event details
+     --------------------------------------------------------- */
+  function showDetails(id) {
+    var root = $('#detailsRoot');
+    var ev = getEvent(id);
+
+    if (!ev) {
+      root.innerHTML =
+        '<div class="empty"><div class="big">🔍</div><h3>Event not found</h3>' +
+        '<p>The event you are looking for does not exist or may have been removed.</p>' +
+        '<a class="btn btn-primary" href="#/events">Browse all events</a></div>';
+      return 'Event not found – CampusVibe';
+    }
+
+    var seat = seatState(ev);
+    var taken = ev.capacity - seat.left;
+    var pct = Math.round((taken / ev.capacity) * 100);
+    var past = isPast(ev);
+    var action;
+    if (past) {
+      action = '<div class="notice danger">Registration for this event is closed.</div>' +
+        '<span class="btn btn-block is-disabled" aria-disabled="true">Registration Closed</span>';
+    } else if (seat.left === 0) {
+      action = '<div class="notice danger">This event is fully booked.</div>' +
+        '<span class="btn btn-block is-disabled" aria-disabled="true">Sold Out</span>';
+    } else {
+      action = (seat.left <= 10 ? '<div class="notice warn">Hurry – only ' + seat.left + ' seats remaining!</div>' : '') +
+        '<a class="btn btn-primary btn-block" href="#/register/' + ev.id + '">Register Now</a>';
+    }
+
+    root.innerHTML =
+      '<nav class="crumbs" aria-label="Breadcrumb"><a href="#/">Home</a><span>›</span><a href="#/events">Events</a><span>›</span><span>' + esc(ev.title) + '</span></nav>' +
+      '<div class="details-grid">' +
+        '<div>' +
+          '<div class="details-hero">' +
+            '<img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '">' +
+            '<span class="tag ' + tagClass(ev.category) + '">' + esc(ev.category) + '</span>' +
+            '<h1>' + esc(ev.title) + '</h1>' +
+          '</div>' +
+          '<section class="panel"><h2>About this event</h2><p>' + esc(ev.description) + '</p></section>' +
+          '<section class="panel"><h2>What to expect</h2><ul class="highlights">' +
+            ev.highlights.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') +
+          '</ul></section>' +
+        '</div>' +
+        '<aside class="info-card" aria-label="Event information">' +
+          '<h2>Event information</h2>' +
+          '<ul class="info-list">' +
+            '<li><span class="info-ico">📅</span><div><small>Date</small><b>' + esc(fmtDateLong(ev.date)) + '</b></div></li>' +
+            '<li><span class="info-ico">🕒</span><div><small>Time</small><b>' + esc(fmtTime(ev.time)) + '</b></div></li>' +
+            '<li><span class="info-ico">📍</span><div><small>Venue</small><b>' + esc(ev.venue) + '</b></div></li>' +
+            '<li><span class="info-ico">👤</span><div><small>Organizer</small><b>' + esc(ev.organizer) + '</b></div></li>' +
+            '<li><span class="info-ico">🎟️</span><div><small>Available seats</small><b>' + seat.left + ' of ' + ev.capacity + '</b></div></li>' +
+          '</ul>' +
+          '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></div>' +
+          '<div class="seat-meta"><span>' + pct + '% booked</span><span>' + seat.left + ' left</span></div>' +
+          action +
+          '<a class="btn btn-outline btn-block" href="#/events">← Back to Events</a>' +
+        '</aside>' +
+      '</div>';
+
+    return ev.title + ' – CampusVibe';
+  }
+
+  /* ---------------------------------------------------------
+     View: Registration form
+     --------------------------------------------------------- */
+  function setupRegister() {
+    var form = $('#registerForm');
+    var eventSelect = $('#eventId');
+    var summary = $('#eventSummary');
+    var deptSelect = $('#department');
+    var formError = $('#formError');
+    var submitBtn = $('#submitBtn');
+    var successModal = $('#successModal');
+    var submitting = false;
+    var FIELDS = ['eventId', 'name', 'email', 'phone', 'college', 'department'];
+
+    eventSelect.innerHTML = '<option value="">Select an event</option>' +
+      EVENTS.slice().sort(function (a, b) { return eventStamp(a) - eventStamp(b); }).map(function (ev) {
+        return '<option value="' + ev.id + '">' + esc(ev.title) + ' – ' + esc(fmtDate(ev.date)) + '</option>';
+      }).join('');
+    deptSelect.innerHTML = '<option value="">Select department</option>' +
+      DEPARTMENTS.map(function (d) { return '<option value="' + esc(d) + '">' + esc(d) + '</option>'; }).join('');
+
+    function selectedEvent() { return getEvent(eventSelect.value); }
+
+    function renderSummary() {
+      var ev = selectedEvent();
+      if (!ev) {
+        summary.innerHTML = '<div class="summary-empty"><div style="font-size:2.6rem">🎟️</div><p>Select an event to see its details here.</p></div>';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Confirm Registration';
+        return;
+      }
+      var seat = seatState(ev);
+      var past = isPast(ev);
+      var blocked = seat.left === 0 || past;
+      summary.innerHTML =
+        '<div class="summary-img"><img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '"></div>' +
+        '<div class="summary-body">' +
+          '<span class="seat-pill ' + seat.cls + '" style="display:inline-block;margin-bottom:12px">' + esc(past ? 'Registration closed' : seat.text) + '</span>' +
+          '<h3>' + esc(ev.title) + '</h3>' +
+          '<ul>' +
+            '<li><span>📅</span><span>' + esc(fmtDateLong(ev.date)) + '</span></li>' +
+            '<li><span>🕒</span><span>' + esc(fmtTime(ev.time)) + '</span></li>' +
+            '<li><span>📍</span><span>' + esc(ev.venue) + '</span></li>' +
+            '<li><span>👤</span><span>' + esc(ev.organizer) + '</span></li>' +
+          '</ul>' +
+          '<a class="btn btn-outline btn-sm btn-block" style="margin-top:18px" href="#/event/' + ev.id + '">View full details</a>' +
+        '</div>';
+      submitBtn.disabled = blocked;
+      submitBtn.textContent = blocked ? (past ? 'Registration Closed' : 'Event Sold Out') : 'Confirm Registration';
+    }
+
+    function setFieldError(name, message) {
+      var input = form.elements[name];
+      var out = $('[data-error-for="' + name + '"]', form);
+      if (input) {
+        input.classList.toggle('invalid', !!message);
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      }
+      if (out) out.textContent = message || '';
+    }
+
+    function clearErrors() {
+      FIELDS.forEach(function (n) { setFieldError(n, ''); });
+      formError.classList.remove('show');
+      formError.textContent = '';
+    }
+
+    function normalizePhone(raw) {
+      var digits = String(raw).replace(/\D/g, '');
+      if (digits.length === 12 && digits.indexOf('91') === 0) digits = digits.slice(2);
+      if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+      return digits;
+    }
+
+    function validateField(name) {
+      var v = form.elements[name].value.trim();
+      switch (name) {
+        case 'eventId': return v ? '' : 'Please select an event.';
+        case 'name':
+          if (!v) return 'Full name is required.';
+          if (!/^[A-Za-z][A-Za-z .'-]{2,59}$/.test(v)) return 'Enter a valid name (letters only, at least 3 characters).';
+          return '';
+        case 'email':
+          if (!v) return 'Email address is required.';
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter a valid email address.';
+          return '';
+        case 'phone':
+          if (!v) return 'Phone number is required.';
+          if (!/^[6-9]\d{9}$/.test(normalizePhone(v))) return 'Enter a valid 10-digit mobile number.';
+          return '';
+        case 'college':
+          if (!v) return 'College name is required.';
+          if (v.length < 3) return 'Enter your full college name.';
+          return '';
+        case 'department': return v ? '' : 'Please select your department.';
+      }
+      return '';
+    }
+
+    FIELDS.forEach(function (name) {
+      var field = form.elements[name];
+      field.addEventListener('blur', function () {
+        if (field.value !== '' || field.classList.contains('invalid')) setFieldError(name, validateField(name));
+      });
+      field.addEventListener('input', function () {
+        if (field.classList.contains('invalid')) setFieldError(name, validateField(name));
+      });
+    });
+
+    eventSelect.addEventListener('change', function () {
+      renderSummary();
+      formError.classList.remove('show');
+      var ev = selectedEvent();
+      // replaceState does not fire hashchange, so the form keeps what the user typed
+      if (window.history && history.replaceState) {
+        history.replaceState(null, '', ev ? '#/register/' + ev.id : '#/register');
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (submitting) return;
+      clearErrors();
+
+      var hasError = false, firstInvalid = null;
+      FIELDS.forEach(function (name) {
+        var msg = validateField(name);
+        if (msg) {
+          setFieldError(name, msg);
+          hasError = true;
+          if (!firstInvalid) firstInvalid = form.elements[name];
+        }
+      });
+      if (hasError) {
+        formError.textContent = 'Please correct the highlighted fields and try again.';
+        formError.classList.add('show');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var ev = selectedEvent();
+      var email = form.elements.email.value.trim().toLowerCase();
+      var phone = normalizePhone(form.elements.phone.value);
+
+      if (isPast(ev)) {
+        formError.textContent = 'Registration for this event has closed.';
+        formError.classList.add('show');
+        return;
+      }
+      if (seatsLeft(ev) <= 0) {
+        formError.textContent = 'Sorry, this event is fully booked.';
+        formError.classList.add('show');
+        renderSummary();
+        return;
+      }
+
+      var regs = loadRegs();
+      var duplicate = regs.some(function (r) {
+        return r.eventId === ev.id && (String(r.email).toLowerCase() === email || r.phone === phone);
+      });
+      if (duplicate) {
+        setFieldError('email', 'This email or phone number is already registered for this event.');
+        formError.textContent = 'Duplicate registration: you have already registered for “' + ev.title + '”.';
+        formError.classList.add('show');
+        form.elements.email.focus();
+        return;
+      }
+
+      submitting = true;
+      var registration = {
+        id: 'CV-' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 1296).toString(36).toUpperCase().padStart(2, '0'),
+        eventId: ev.id,
+        name: form.elements.name.value.trim().replace(/\s+/g, ' '),
+        email: email,
+        phone: phone,
+        college: form.elements.college.value.trim(),
+        department: form.elements.department.value,
+        registeredAt: new Date().toISOString()
+      };
+      regs.push(registration);
+
+      if (!saveRegs(regs)) { submitting = false; return; }
+
+      updateNavBadge();
+      $('#successEvent').textContent = ev.title;
+      $('#successName').textContent = registration.name;
+      $('#successRef').textContent = registration.id;
+      form.reset();
+      eventSelect.value = String(ev.id);
+      clearErrors();
+      renderSummary();
+      openModal(successModal);
+      submitting = false;
+    });
+
+    successModal.addEventListener('click', function (e) {
+      if (e.target === successModal || e.target.closest('[data-close-modal]')) closeModal(successModal);
+    });
+
+    // Called by the router every time the Register view is opened
+    api.showRegister = function (id) {
+      form.reset();
+      clearErrors();
+      eventSelect.value = getEvent(id) ? String(getEvent(id).id) : '';
+      renderSummary();
+    };
+  }
+
+  /* ---------------------------------------------------------
+     View: My registrations (view · cancel)
+     --------------------------------------------------------- */
+  function setupRegistrations() {
+    var list = $('#regList');
+    var stats = $('#regStats');
+    var empty = $('#emptyRegs');
+    var modal = $('#cancelModal');
+    var modalText = $('#cancelText');
+
+    function render() {
+      var regs = loadRegs().map(function (r) { return { reg: r, ev: getEvent(r.eventId) }; })
+        .filter(function (x) { return x.ev; })
+        .sort(function (a, b) { return eventStamp(a.ev) - eventStamp(b.ev); });
+
+      updateNavBadge();
+
+      if (!regs.length) {
+        list.hidden = true;
+        stats.hidden = true;
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      list.hidden = false;
+      stats.hidden = false;
+
+      var upcoming = regs.filter(function (x) { return !isPast(x.ev); });
+      var next = upcoming.length ? upcoming[0].ev : null;
+      stats.innerHTML =
+        '<div class="stat-box"><span class="ico">🎟️</span><div><b>' + regs.length + '</b><span>Total registrations</span></div></div>' +
+        '<div class="stat-box"><span class="ico">📅</span><div><b>' + upcoming.length + '</b><span>Upcoming events</span></div></div>' +
+        '<div class="stat-box"><span class="ico">⏭️</span><div><b>' + (next ? esc(fmtDate(next.date)) : '—') + '</b><span>' + (next ? esc(next.title) : 'No upcoming event') + '</span></div></div>';
+
+      list.innerHTML = regs.map(function (x, i) {
+        var r = x.reg, ev = x.ev;
+        return '' +
+          '<article class="reg-card" style="--i:' + i + '">' +
+            '<div class="reg-img"><img src="' + esc(ev.image) + '" alt="' + esc(ev.title) + '" loading="lazy">' +
+              '<span class="tag ' + tagClass(ev.category) + '">' + esc(ev.category) + '</span></div>' +
+            '<div class="reg-body">' +
+              '<div class="reg-top"><h3>' + esc(ev.title) + '</h3><span class="reg-id">' + esc(r.id) + '</span></div>' +
+              '<div class="reg-details">' +
+                '<div><small>Date &amp; time</small><b>' + esc(fmtDate(ev.date)) + ' · ' + esc(fmtTime(ev.time)) + '</b></div>' +
+                '<div><small>Venue</small><b>' + esc(ev.venue) + '</b></div>' +
+                '<div><small>Student</small><b>' + esc(r.name) + '</b></div>' +
+                '<div><small>Email</small><b>' + esc(r.email) + '</b></div>' +
+                '<div><small>Phone</small><b>' + esc(r.phone) + '</b></div>' +
+                '<div><small>College</small><b>' + esc(r.college) + '</b></div>' +
+                '<div><small>Department</small><b>' + esc(r.department) + '</b></div>' +
+                '<div><small>Registered on</small><b>' + esc(fmtStamp(r.registeredAt)) + '</b></div>' +
+              '</div>' +
+              '<div class="reg-actions">' +
+                '<a class="btn btn-outline btn-sm" href="#/event/' + ev.id + '">View Event</a>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-cancel="' + esc(r.id) + '">Cancel Registration</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }).join('');
+    }
+
+    list.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-cancel]');
+      if (!btn) return;
+      pendingId = btn.getAttribute('data-cancel');
+      var reg = loadRegs().filter(function (r) { return r.id === pendingId; })[0];
+      var ev = reg ? getEvent(reg.eventId) : null;
+      modalText.textContent = ev
+        ? 'You are about to cancel your registration for “' + ev.title + '”. Your seat will be released.'
+        : 'Your seat will be released.';
+      openModal(modal);
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('[data-close-modal]')) {
+        pendingId = null;
+        closeModal(modal);
+      }
+    });
+
+    $('#confirmCancel').addEventListener('click', function () {
+      if (!pendingId) { closeModal(modal); return; }
+      var before = loadRegs();
+      var after = before.filter(function (r) { return r.id !== pendingId; });
+      if (after.length !== before.length && saveRegs(after)) {
+        toast('Registration cancelled. Your seat has been released.', 'success');
+      }
+      pendingId = null;
+      closeModal(modal);
+      render();
+    });
+
+    api.renderRegs = render;
+  }
+
+  /* ---------------------------------------------------------
+     Router (hash based): #/  #/events  #/events?category=Sports
+     #/event/3  #/register  #/register/3  #/my-registrations
+     --------------------------------------------------------- */
+  var TITLES = {
+    home: 'CampusVibe – Discover. Register. Experience.',
+    events: 'Events – CampusVibe',
+    register: 'Register – CampusVibe',
+    'my-registrations': 'My Registrations – CampusVibe'
+  };
+
+  function route() {
+    var hash = (window.location.hash || '').replace(/^#/, '') || '/';
+    var qi = hash.indexOf('?');
+    var path = qi > -1 ? hash.slice(0, qi) : hash;
+    var query = new URLSearchParams(qi > -1 ? hash.slice(qi + 1) : '');
+    var parts = path.split('/').filter(Boolean);
+    var name = parts[0] || 'home';
+    var param = parts[1];
+
+    if (!{ home: 1, events: 1, event: 1, register: 1, 'my-registrations': 1 }[name]) name = 'home';
+
+    // close any dialog left open by the previous view
+    pendingId = null;
+    closeModal($('#successModal'));
+    closeModal($('#cancelModal'));
+    setNavOpen(false);
+
+    currentView = name;
+    $$('.view').forEach(function (v) { v.hidden = v.id !== 'view-' + name; });
+
+    var title = TITLES[name];
+    switch (name) {
+      case 'home': showHome(); break;
+      case 'events': api.showEvents(query.get('category')); break;
+      case 'event': title = showDetails(param); break;
+      case 'register': api.showRegister(param); break;
+      case 'my-registrations': api.renderRegs(); break;
+    }
+    document.title = title;
+
+    var navKey = name === 'event' ? 'events' : name;
+    $$('.nav-links a[data-nav]').forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('data-nav') === navKey);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------------------------------------------------
+     Boot – everything is wired exactly once
+     --------------------------------------------------------- */
+  initGlobal();
+  setupEvents();
+  setupRegister();
+  setupRegistrations();
+  window.addEventListener('hashchange', route);
+  route();
+
+})();
+
+  </script>
+</body>
+</html>
